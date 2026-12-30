@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Gallery — Asraya Homestay, Darjeeling</title>
-<meta name="description" content="Twelve photographs of Asraya Homestay in Darjeeling — the rooms, the balconies, the valley views, the bathrooms and the house at dusk.">
+<meta name="description" content="Photographs of Asraya Homestay in Darjeeling — inside each of the four rooms, with their balconies, bathrooms and valley views.">
 <link rel="canonical" href="https://asrayahomestay.com/gallery.html">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gallery — Asraya Homestay, Darjeeling">
-<meta property="og:description" content="Twelve photographs of a house above a valley.">
+<meta property="og:description" content="Photographs of a house above a valley.">
 <meta property="og:image" content="https://asrayahomestay.com/assets/img/gallery/valley-tea-view.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0A0A">
@@ -72,150 +72,358 @@
       <span class="tick" aria-hidden="true"></span>
       <h1 class="display display--h1 ghead__title">A house above<br>a valley</h1>
       <p class="lead ghead__lead">
-        Twelve photographs &mdash; the rooms, the balconies at every hour, and the view
-        that all of them face.
+        Four rooms, each with its own album. Open one to look around, and tap any
+        photograph to see it larger.
       </p>
     </div>
   </section>
 
 
-  <!-- ===== FLOATING FILTER PILL ========================================= -->
-  <div class="filters" id="filters" role="group" aria-label="Filter photographs">
-    <span class="filter-ind" aria-hidden="true"></span>
-    <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
-    <button class="filter" type="button" data-filter="rooms" aria-pressed="false">Rooms</button>
-    <button class="filter" type="button" data-filter="balconies" aria-pressed="false">Balconies</button>
-    <button class="filter" type="button" data-filter="views" aria-pressed="false">Views</button>
-    <button class="filter" type="button" data-filter="baths" aria-pressed="false">Baths</button>
-    <button class="filter" type="button" data-filter="exterior" aria-pressed="false">Exterior</button>
-  </div>
-
-
-  <!-- ===== MOSAIC =======================================================
-       CSS-column masonry: every photograph keeps its own aspect ratio and
-       nothing is cropped to fit a cell. Filtering uses [hidden], so with
-       JavaScript off the page degrades to "all twelve, always visible".
+  <!-- ===== ROOM ACCORDIONS ==============================================
+       One <details> per room; its id is the target of the "View photos"
+       button on rooms.html, and main.js opens it on arrival. Each collage row
+       is flush without cropping: --r is a photo's width / height, --m its
+       order on phones, where rows dissolve and portraits sit in pairs.
        ================================================================== -->
-  <section class="gsection">
+  <section class="albums" aria-label="Photographs by room">
     <div class="container">
 
-      <p class="sr-only" id="filter-status" role="status" aria-live="polite">12 photographs shown</p>
+      <details class="album" id="erick-avari">
+        <summary class="album__head">
+          <img class="album__thumb" src="./assets/img/rooms/erick-avari/01-room-sm.webp" style="object-position:42% 50%" alt="" width="220" height="275" decoding="async">
+          <span class="album__text">
+            <h2 class="billing__name album__name">Erick Avari</h2>
+            <span class="album__count">9 photos</span>
+          </span>
+          <span class="album__icon" aria-hidden="true"></span>
+        </summary>
+        <div class="album__body">
+          <div class="collage">
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.7778;--m:1"
+                      data-cap="Erick Avari &mdash; The room" data-full="./assets/img/rooms/erick-avari/01-room.webp">
+                <img src="./assets/img/rooms/erick-avari/01-room.webp" srcset="./assets/img/rooms/erick-avari/01-room-sm.webp 720w, ./assets/img/rooms/erick-avari/01-room-md.webp 1280w, ./assets/img/rooms/erick-avari/01-room.webp 1920w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 92vw, 1192px"
+                     alt="The Erick Avari room from the doorway: a double bed with a dark wooden headboard, twin wall lamps, a full-length mirror and sliding doors onto the balcony"
+                     width="1920" height="1080" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.7778;--m:2"
+                      data-cap="Erick Avari &mdash; Bed and TV" data-full="./assets/img/rooms/erick-avari/02-bed-and-tv.webp">
+                <img src="./assets/img/rooms/erick-avari/02-bed-and-tv.webp" srcset="./assets/img/rooms/erick-avari/02-bed-and-tv-sm.webp 720w, ./assets/img/rooms/erick-avari/02-bed-and-tv-md.webp 1280w, ./assets/img/rooms/erick-avari/02-bed-and-tv.webp 1920w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 46vw, 596px"
+                     alt="The Erick Avari room from the bedside, with a wall-mounted TV, open shelving and glass doors to the balcony"
+                     width="1920" height="1080" loading="lazy" decoding="async">
+              </button>
+              <button class="shot" type="button" style="--r:1.7778;--m:3"
+                      data-cap="Erick Avari &mdash; TV and storage" data-full="./assets/img/rooms/erick-avari/03-storage.webp">
+                <img src="./assets/img/rooms/erick-avari/03-storage.webp" srcset="./assets/img/rooms/erick-avari/03-storage-sm.webp 720w, ./assets/img/rooms/erick-avari/03-storage.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 46vw, 596px"
+                     alt="The Erick Avari room looking towards the doors, with a TV, a long bench, a kettle and an open wardrobe"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.7778;--m:4"
+                      data-cap="Erick Avari &mdash; Balcony at sunset" data-full="./assets/img/rooms/erick-avari/04-balcony-sunset.webp">
+                <img src="./assets/img/rooms/erick-avari/04-balcony-sunset.webp" srcset="./assets/img/rooms/erick-avari/04-balcony-sunset-sm.webp 720w, ./assets/img/rooms/erick-avari/04-balcony-sunset.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 46vw, 596px"
+                     alt="The private balcony with two white chairs and a folding table, facing the sunset over the hills"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+              <button class="shot" type="button" style="--r:1.7778;--m:5"
+                      data-cap="Erick Avari &mdash; Darjeeling below" data-full="./assets/img/rooms/erick-avari/05-balcony-town.webp">
+                <img src="./assets/img/rooms/erick-avari/05-balcony-town.webp" srcset="./assets/img/rooms/erick-avari/05-balcony-town-sm.webp 720w, ./assets/img/rooms/erick-avari/05-balcony-town.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 46vw, 596px"
+                     alt="The balcony looking out over Darjeeling town and tall trees at sunset"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.7778;--m:6"
+                      data-cap="Erick Avari &mdash; The view at dusk" data-full="./assets/img/rooms/erick-avari/06-dusk-view.webp">
+                <img src="./assets/img/rooms/erick-avari/06-dusk-view.webp" srcset="./assets/img/rooms/erick-avari/06-dusk-view-sm.webp 720w, ./assets/img/rooms/erick-avari/06-dusk-view.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 92vw, 1192px"
+                     alt="A pink and orange sky over the valley, seen from the balcony railing at dusk"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.7778;--m:7"
+                      data-cap="Erick Avari &mdash; Attached bathroom" data-full="./assets/img/rooms/erick-avari/07-bath-vanity.webp">
+                <img src="./assets/img/rooms/erick-avari/07-bath-vanity.webp" srcset="./assets/img/rooms/erick-avari/07-bath-vanity-sm.webp 720w, ./assets/img/rooms/erick-avari/07-bath-vanity.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 33vw, 433px"
+                     alt="The attached bathroom, with a stone counter, a vessel basin and a wood-framed mirror"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+              <button class="shot" type="button" style="--r:1.7778;--m:8"
+                      data-cap="Erick Avari &mdash; Shower area" data-full="./assets/img/rooms/erick-avari/08-bath-shower.webp">
+                <img src="./assets/img/rooms/erick-avari/08-bath-shower.webp" srcset="./assets/img/rooms/erick-avari/08-bath-shower-sm.webp 720w, ./assets/img/rooms/erick-avari/08-bath-shower.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 33vw, 433px"
+                     alt="The attached bathroom, with marble-patterned walls, an open shower area and a western toilet"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+              <button class="shot" type="button" style="--r:1.3333;--m:9"
+                      data-cap="Erick Avari &mdash; Bathroom and geyser" data-full="./assets/img/rooms/erick-avari/09-bath-wide.webp">
+                <img src="./assets/img/rooms/erick-avari/09-bath-wide.webp" srcset="./assets/img/rooms/erick-avari/09-bath-wide-sm.webp 720w, ./assets/img/rooms/erick-avari/09-bath-wide.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 25vw, 325px"
+                     alt="The full attached bathroom, with a water heater, window, toilet and basin"
+                     width="1280" height="960" loading="lazy" decoding="async">
+              </button>
+            </div>
+          </div>
+          <a class="btn album__book" href="./contact.html?room=Erick%20Avari%20with%20TV#get-in-touch">Book this room</a>
+        </div>
+      </details>
 
-      <div class="gmosaic" id="mosaic">
+      <details class="album" id="vivien-leigh">
+        <summary class="album__head">
+          <img class="album__thumb" src="./assets/img/rooms/vivien-leigh/01-room-sm.webp" alt="" width="220" height="275" decoding="async">
+          <span class="album__text">
+            <h2 class="billing__name album__name">Vivien Leigh</h2>
+            <span class="album__count">10 photos</span>
+          </span>
+          <span class="album__icon" aria-hidden="true"></span>
+        </summary>
+        <div class="album__body">
+          <div class="collage">
+          <div class="collage__row">
+            <button class="shot" type="button" style="--r:1.7778;--m:1"
+                    data-cap="Vivien Leigh &mdash; The room" data-full="./assets/img/rooms/vivien-leigh/01-room.webp">
+              <img src="./assets/img/rooms/vivien-leigh/01-room.webp" srcset="./assets/img/rooms/vivien-leigh/01-room-sm.webp 720w, ./assets/img/rooms/vivien-leigh/01-room.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 70vw, 905px"
+                   alt="The Vivien Leigh room in warm evening light: a double bed with a wooden headboard, a wall-mounted TV and sliding glass doors onto the balcony"
+                   width="1280" height="720" loading="lazy" decoding="async">
+            </button>
+            <button class="shot shot--tall" type="button" style="--r:0.5625;--m:2"
+                    data-cap="Vivien Leigh &mdash; Bed and balcony" data-full="./assets/img/rooms/vivien-leigh/02-bed-and-balcony.webp">
+              <img src="./assets/img/rooms/vivien-leigh/02-bed-and-balcony.webp" srcset="./assets/img/rooms/vivien-leigh/02-bed-and-balcony-sm.webp 480w, ./assets/img/rooms/vivien-leigh/02-bed-and-balcony.webp 720w" sizes="(max-width: 760px) 52vw, (max-width: 1320px) 22vw, 287px"
+                   alt="The Vivien Leigh room from the doorway, with twin wall lamps over the bed and red chairs on the balcony beyond the glass"
+                   width="720" height="1280" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="collage__row">
+            <button class="shot" type="button" style="--r:1.7778;--m:4"
+                    data-cap="Vivien Leigh &mdash; Balcony at sunset" data-full="./assets/img/rooms/vivien-leigh/03-balcony-sunset.webp">
+              <img src="./assets/img/rooms/vivien-leigh/03-balcony-sunset.webp" srcset="./assets/img/rooms/vivien-leigh/03-balcony-sunset-sm.webp 720w, ./assets/img/rooms/vivien-leigh/03-balcony-sunset.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 40vw, 515px"
+                   alt="The private balcony with two red chairs, a folding table and patterned floor tiles, facing a golden sunset over the hills"
+                   width="1280" height="720" loading="lazy" decoding="async">
+            </button>
+            <button class="shot shot--tall" type="button" style="--r:0.5625;--m:3"
+                    data-cap="Vivien Leigh &mdash; Seats for two" data-full="./assets/img/rooms/vivien-leigh/04-balcony-seating.webp">
+              <img src="./assets/img/rooms/vivien-leigh/04-balcony-seating.webp" srcset="./assets/img/rooms/vivien-leigh/04-balcony-seating-sm.webp 480w, ./assets/img/rooms/vivien-leigh/04-balcony-seating.webp 720w" sizes="(max-width: 760px) 52vw, (max-width: 1320px) 13vw, 163px"
+                   alt="Two red chairs and a small wooden table on the balcony, with the sun setting behind the ridges"
+                   width="720" height="1280" loading="lazy" decoding="async">
+            </button>
+            <button class="shot" type="button" style="--r:1.7778;--m:5"
+                    data-cap="Vivien Leigh &mdash; Darjeeling below" data-full="./assets/img/rooms/vivien-leigh/05-balcony-town.webp">
+              <img src="./assets/img/rooms/vivien-leigh/05-balcony-town.webp" srcset="./assets/img/rooms/vivien-leigh/05-balcony-town-sm.webp 720w, ./assets/img/rooms/vivien-leigh/05-balcony-town.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 40vw, 515px"
+                   alt="The balcony looking out over Darjeeling town, tall trees and the hills at sunset"
+                   width="1280" height="720" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="collage__row">
+            <button class="shot" type="button" style="--r:1.7778;--m:6"
+                    data-cap="Vivien Leigh &mdash; The view at dusk" data-full="./assets/img/rooms/vivien-leigh/06-dusk-view.webp">
+              <img src="./assets/img/rooms/vivien-leigh/06-dusk-view.webp" srcset="./assets/img/rooms/vivien-leigh/06-dusk-view-sm.webp 720w, ./assets/img/rooms/vivien-leigh/06-dusk-view.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 46vw, 596px"
+                   alt="A pink and orange sky over the valley, seen from the balcony railing at dusk"
+                   width="1280" height="720" loading="lazy" decoding="async">
+            </button>
+            <button class="shot" type="button" style="--r:1.7778;--m:7"
+                    data-cap="Vivien Leigh &mdash; TV and storage" data-full="./assets/img/rooms/vivien-leigh/07-tv-and-storage.webp">
+              <img src="./assets/img/rooms/vivien-leigh/07-tv-and-storage.webp" srcset="./assets/img/rooms/vivien-leigh/07-tv-and-storage-sm.webp 720w, ./assets/img/rooms/vivien-leigh/07-tv-and-storage.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 46vw, 596px"
+                   alt="The Vivien Leigh room from the bedside: wall-mounted TV, open shelving, a long bench and a kettle"
+                   width="1280" height="720" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="collage__row">
+            <button class="shot shot--tall" type="button" style="--r:0.8163;--m:8"
+                    data-cap="Vivien Leigh &mdash; Pine and teak doors" data-full="./assets/img/rooms/vivien-leigh/08-doors.webp">
+              <img src="./assets/img/rooms/vivien-leigh/08-doors.webp" srcset="./assets/img/rooms/vivien-leigh/08-doors-sm.webp 480w, ./assets/img/rooms/vivien-leigh/08-doors.webp 1306w" sizes="(max-width: 760px) 52vw, (max-width: 1320px) 24vw, 308px"
+                   alt="A carved pine door and a dark wooden door beside the foot of the bed"
+                   width="1306" height="1600" loading="lazy" decoding="async">
+            </button>
+            <button class="shot shot--tall" type="button" style="--r:0.5625;--m:9"
+                    data-cap="Vivien Leigh &mdash; Attached bathroom" data-full="./assets/img/rooms/vivien-leigh/09-bath-vanity.webp">
+              <img src="./assets/img/rooms/vivien-leigh/09-bath-vanity.webp" srcset="./assets/img/rooms/vivien-leigh/09-bath-vanity-sm.webp 480w, ./assets/img/rooms/vivien-leigh/09-bath-vanity.webp 720w" sizes="(max-width: 760px) 52vw, (max-width: 1320px) 16vw, 212px"
+                   alt="The attached bathroom, with marble-patterned walls, a stone counter, a vessel basin and a wood-framed mirror"
+                   width="720" height="1280" loading="lazy" decoding="async">
+            </button>
+            <button class="shot" type="button" style="--r:1.7778;--m:10"
+                    data-cap="Vivien Leigh &mdash; Shower and geyser" data-full="./assets/img/rooms/vivien-leigh/10-bath-shower.webp">
+              <img src="./assets/img/rooms/vivien-leigh/10-bath-shower.webp" srcset="./assets/img/rooms/vivien-leigh/10-bath-shower-sm.webp 720w, ./assets/img/rooms/vivien-leigh/10-bath-shower.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 52vw, 671px"
+                   alt="The attached bathroom, with an open shower area, a water heater, a towel rail and a western toilet"
+                   width="1280" height="720" loading="lazy" decoding="async">
+            </button>
+          </div>
+          </div>
+          <a class="btn album__book" href="./contact.html?room=Vivien%20Leigh%20with%20TV#get-in-touch">Book this room</a>
+        </div>
+      </details>
 
-        <button class="gtile g--2x2" data-cat="views balconies" data-cap="Tea garden view"
-                data-full="./assets/img/gallery/valley-tea-view.jpg" type="button">
-          <img src="./assets/img/gallery/valley-tea-view-sm.jpg"
-               alt="The view from an Asraya balcony across the valley to the tea gardens and forested ridges beyond"
-               width="800" height="600" loading="lazy" decoding="async">
-          <span class="gtile__veil" aria-hidden="true"></span>
-          <span class="gtile__cap">Tea garden view</span>
-        </button>
+      <details class="album" id="sylvia-coleridge">
+        <summary class="album__head">
+          <img class="album__thumb" src="./assets/img/rooms/sylvia-coleridge/01-room-sm.webp" style="object-position:30% 50%" alt="" width="220" height="275" decoding="async">
+          <span class="album__text">
+            <h2 class="billing__name album__name">Sylvia Coleridge</h2>
+            <span class="album__count">9 photos</span>
+          </span>
+          <span class="album__icon" aria-hidden="true"></span>
+        </summary>
+        <div class="album__body">
+          <div class="collage">
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.7778;--m:1"
+                      data-cap="Sylvia Coleridge &mdash; The room" data-full="./assets/img/rooms/sylvia-coleridge/01-room.webp">
+                <img src="./assets/img/rooms/sylvia-coleridge/01-room.webp" srcset="./assets/img/rooms/sylvia-coleridge/01-room-sm.webp 720w, ./assets/img/rooms/sylvia-coleridge/01-room-md.webp 1280w, ./assets/img/rooms/sylvia-coleridge/01-room.webp 1920w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 92vw, 1192px"
+                     alt="The Sylvia Coleridge room: a double bed against a blue panelled wall with warm wall lamps, and sliding doors onto the balcony"
+                     width="1920" height="1080" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.7778;--m:2"
+                      data-cap="Sylvia Coleridge &mdash; Bed and balcony" data-full="./assets/img/rooms/sylvia-coleridge/02-bed-and-balcony.webp">
+                <img src="./assets/img/rooms/sylvia-coleridge/02-bed-and-balcony.webp" srcset="./assets/img/rooms/sylvia-coleridge/02-bed-and-balcony-sm.webp 720w, ./assets/img/rooms/sylvia-coleridge/02-bed-and-balcony-md.webp 1280w, ./assets/img/rooms/sylvia-coleridge/02-bed-and-balcony.webp 1920w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 46vw, 596px"
+                     alt="The Sylvia Coleridge room from the bedside, looking across the bed to the balcony and open shelving"
+                     width="1920" height="1080" loading="lazy" decoding="async">
+              </button>
+              <button class="shot" type="button" style="--r:1.7778;--m:3"
+                      data-cap="Sylvia Coleridge &mdash; The blue wall" data-full="./assets/img/rooms/sylvia-coleridge/03-blue-wall.webp">
+                <img src="./assets/img/rooms/sylvia-coleridge/03-blue-wall.webp" srcset="./assets/img/rooms/sylvia-coleridge/03-blue-wall-sm.webp 720w, ./assets/img/rooms/sylvia-coleridge/03-blue-wall.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 46vw, 596px"
+                     alt="The bed in the Sylvia Coleridge room beneath a blue panelled wall with two lit wall lamps"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.7778;--m:4"
+                      data-cap="Sylvia Coleridge &mdash; Balcony seating" data-full="./assets/img/rooms/sylvia-coleridge/04-balcony-seating.webp">
+                <img src="./assets/img/rooms/sylvia-coleridge/04-balcony-seating.webp" srcset="./assets/img/rooms/sylvia-coleridge/04-balcony-seating-sm.webp 720w, ./assets/img/rooms/sylvia-coleridge/04-balcony-seating.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 40vw, 515px"
+                     alt="The tiled balcony with two white chairs and a small dark table, overlooking the hillside"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+              <button class="shot shot--tall" type="button" style="--r:0.5625;--m:6"
+                      data-cap="Sylvia Coleridge &mdash; Seats with a view" data-full="./assets/img/rooms/sylvia-coleridge/05-balcony-view.webp">
+                <img src="./assets/img/rooms/sylvia-coleridge/05-balcony-view.webp" srcset="./assets/img/rooms/sylvia-coleridge/05-balcony-view-sm.webp 480w, ./assets/img/rooms/sylvia-coleridge/05-balcony-view.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1320px) 13vw, 163px"
+                     alt="The balcony chairs and table seen from the room, with trees and hills beyond the railing"
+                     width="720" height="1280" loading="lazy" decoding="async">
+              </button>
+              <button class="shot" type="button" style="--r:1.7778;--m:5"
+                      data-cap="Sylvia Coleridge &mdash; Balcony at sunset" data-full="./assets/img/rooms/sylvia-coleridge/06-balcony-sunset.webp">
+                <img src="./assets/img/rooms/sylvia-coleridge/06-balcony-sunset.webp" srcset="./assets/img/rooms/sylvia-coleridge/06-balcony-sunset-sm.webp 720w, ./assets/img/rooms/sylvia-coleridge/06-balcony-sunset.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 40vw, 515px"
+                     alt="White balcony chairs on patterned tiles, with a golden sunset over the hills"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.7778;--m:8"
+                      data-cap="Sylvia Coleridge &mdash; The view at dusk" data-full="./assets/img/rooms/sylvia-coleridge/07-dusk-view.webp">
+                <img src="./assets/img/rooms/sylvia-coleridge/07-dusk-view.webp" srcset="./assets/img/rooms/sylvia-coleridge/07-dusk-view-sm.webp 720w, ./assets/img/rooms/sylvia-coleridge/07-dusk-view.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 45vw, 577px"
+                     alt="A pink and orange sky over the valley, seen from the balcony railing at dusk"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+              <button class="shot shot--tall" type="button" style="--r:0.5625;--m:7"
+                      data-cap="Sylvia Coleridge &mdash; Attached bathroom" data-full="./assets/img/rooms/sylvia-coleridge/08-bath-tall.webp">
+                <img src="./assets/img/rooms/sylvia-coleridge/08-bath-tall.webp" srcset="./assets/img/rooms/sylvia-coleridge/08-bath-tall-sm.webp 480w, ./assets/img/rooms/sylvia-coleridge/08-bath-tall.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1320px) 14vw, 183px"
+                     alt="The attached bathroom, with marble-patterned walls, a shower, toilet and basin"
+                     width="720" height="1280" loading="lazy" decoding="async">
+              </button>
+              <button class="shot" type="button" style="--r:1.3333;--m:9"
+                      data-cap="Sylvia Coleridge &mdash; Bathroom and geyser" data-full="./assets/img/rooms/sylvia-coleridge/09-bath-wide.webp">
+                <img src="./assets/img/rooms/sylvia-coleridge/09-bath-wide.webp" srcset="./assets/img/rooms/sylvia-coleridge/09-bath-wide-sm.webp 720w, ./assets/img/rooms/sylvia-coleridge/09-bath-wide.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 33vw, 433px"
+                     alt="The attached bathroom, with a towel shelf, open shower area, water heater and basin"
+                     width="1280" height="960" loading="lazy" decoding="async">
+              </button>
+            </div>
+          </div>
+          <a class="btn album__book" href="./contact.html?room=Sylvia%20Coleridge#get-in-touch">Book this room</a>
+        </div>
+      </details>
 
-        <button class="gtile g--1x2" data-cat="rooms" data-cap="Erick Avari"
-                data-full="./assets/img/rooms/erick-avari.jpg" type="button">
-          <img src="./assets/img/rooms/erick-avari-sm.jpg"
-               alt="The Erick Avari room: a wide bed with a dark wooden headboard, sliding balcony doors and a full-length mirror"
-               width="600" height="800" loading="lazy" decoding="async">
-          <span class="gtile__veil" aria-hidden="true"></span>
-          <span class="gtile__cap">Erick Avari</span>
-        </button>
+      <details class="album" id="anna-kashfi">
+        <summary class="album__head">
+          <img class="album__thumb" src="./assets/img/rooms/anna-kashfi/01-room-sm.webp" style="object-position:26% 50%" alt="" width="220" height="275" decoding="async">
+          <span class="album__text">
+            <h2 class="billing__name album__name">Anna Kashfi</h2>
+            <span class="album__count">11 photos</span>
+          </span>
+          <span class="album__icon" aria-hidden="true"></span>
+        </summary>
+        <div class="album__body">
+          <div class="collage">
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.7778;--m:1"
+                      data-cap="Anna Kashfi &mdash; The room" data-full="./assets/img/rooms/anna-kashfi/01-room.webp">
+                <img src="./assets/img/rooms/anna-kashfi/01-room.webp" srcset="./assets/img/rooms/anna-kashfi/01-room-sm.webp 720w, ./assets/img/rooms/anna-kashfi/01-room-md.webp 1280w, ./assets/img/rooms/anna-kashfi/01-room.webp 1920w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 92vw, 1192px"
+                     alt="The Anna Kashfi room in the evening: a double bed with a wooden headboard, and sliding doors onto a balcony above the town lights"
+                     width="1920" height="1080" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.7778;--m:2"
+                      data-cap="Anna Kashfi &mdash; Bed and balcony" data-full="./assets/img/rooms/anna-kashfi/02-bed-and-balcony.webp">
+                <img src="./assets/img/rooms/anna-kashfi/02-bed-and-balcony.webp" srcset="./assets/img/rooms/anna-kashfi/02-bed-and-balcony-sm.webp 720w, ./assets/img/rooms/anna-kashfi/02-bed-and-balcony-md.webp 1280w, ./assets/img/rooms/anna-kashfi/02-bed-and-balcony.webp 1920w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 46vw, 596px"
+                     alt="The Anna Kashfi room from the pillows, looking to the balcony doors and a blue panelled wall"
+                     width="1920" height="1080" loading="lazy" decoding="async">
+              </button>
+              <button class="shot" type="button" style="--r:1.7778;--m:3"
+                      data-cap="Anna Kashfi &mdash; Storage and desk" data-full="./assets/img/rooms/anna-kashfi/03-storage.webp">
+                <img src="./assets/img/rooms/anna-kashfi/03-storage.webp" srcset="./assets/img/rooms/anna-kashfi/03-storage-sm.webp 720w, ./assets/img/rooms/anna-kashfi/03-storage.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 46vw, 596px"
+                     alt="The Anna Kashfi room looking towards the doors, with open shelving, a long bench and a blue panelled wall"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.7778;--m:4"
+                      data-cap="Anna Kashfi &mdash; Balcony in the evening" data-full="./assets/img/rooms/anna-kashfi/04-balcony-evening.webp">
+                <img src="./assets/img/rooms/anna-kashfi/04-balcony-evening.webp" srcset="./assets/img/rooms/anna-kashfi/04-balcony-evening-sm.webp 720w, ./assets/img/rooms/anna-kashfi/04-balcony-evening.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 40vw, 515px"
+                     alt="The tiled balcony with two chairs and a round table, above the lights of Darjeeling after sunset"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+              <button class="shot shot--tall" type="button" style="--r:0.5625;--m:6"
+                      data-cap="Anna Kashfi &mdash; Balcony by lamplight" data-full="./assets/img/rooms/anna-kashfi/05-balcony-lit.webp">
+                <img src="./assets/img/rooms/anna-kashfi/05-balcony-lit.webp" srcset="./assets/img/rooms/anna-kashfi/05-balcony-lit-sm.webp 480w, ./assets/img/rooms/anna-kashfi/05-balcony-lit.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1320px) 13vw, 163px"
+                     alt="The balcony in warm lamplight, with a round table and two chairs facing the darkening hills"
+                     width="720" height="1280" loading="lazy" decoding="async">
+              </button>
+              <button class="shot" type="button" style="--r:1.7778;--m:5"
+                      data-cap="Anna Kashfi &mdash; Seats for two" data-full="./assets/img/rooms/anna-kashfi/06-balcony-tiles.webp">
+                <img src="./assets/img/rooms/anna-kashfi/06-balcony-tiles.webp" srcset="./assets/img/rooms/anna-kashfi/06-balcony-tiles-sm.webp 720w, ./assets/img/rooms/anna-kashfi/06-balcony-tiles.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 40vw, 515px"
+                     alt="Two chairs and a round wooden table on the patterned balcony tiles at dusk"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.7778;--m:8"
+                      data-cap="Anna Kashfi &mdash; The view at dusk" data-full="./assets/img/rooms/anna-kashfi/07-dusk-view.webp">
+                <img src="./assets/img/rooms/anna-kashfi/07-dusk-view.webp" srcset="./assets/img/rooms/anna-kashfi/07-dusk-view-sm.webp 720w, ./assets/img/rooms/anna-kashfi/07-dusk-view.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 92vw, 1192px"
+                     alt="A pink and orange sky over the valley, seen from the balcony railing at dusk"
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="collage__row">
+              <button class="shot" type="button" style="--r:1.3333;--m:11"
+                      data-cap="Anna Kashfi &mdash; Attached bathroom" data-full="./assets/img/rooms/anna-kashfi/08-bath-wide.webp">
+                <img src="./assets/img/rooms/anna-kashfi/08-bath-wide.webp" srcset="./assets/img/rooms/anna-kashfi/08-bath-wide-sm.webp 720w, ./assets/img/rooms/anna-kashfi/08-bath-wide.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1320px) 41vw, 526px"
+                     alt="The attached bathroom, with a stone counter, wood-framed mirror, water heater, toilet and shower"
+                     width="1280" height="960" loading="lazy" decoding="async">
+              </button>
+              <button class="shot shot--tall" type="button" style="--r:0.5625;--m:7"
+                      data-cap="Anna Kashfi &mdash; Basin and mirror" data-full="./assets/img/rooms/anna-kashfi/09-bath-vanity.webp">
+                <img src="./assets/img/rooms/anna-kashfi/09-bath-vanity.webp" srcset="./assets/img/rooms/anna-kashfi/09-bath-vanity-sm.webp 480w, ./assets/img/rooms/anna-kashfi/09-bath-vanity.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1320px) 17vw, 222px"
+                     alt="A vessel basin on a stone counter beneath a wood-framed mirror and water heater"
+                     width="720" height="1280" loading="lazy" decoding="async">
+              </button>
+              <button class="shot shot--tall" type="button" style="--r:0.5625;--m:9"
+                      data-cap="Anna Kashfi &mdash; Bathroom" data-full="./assets/img/rooms/anna-kashfi/10-bath-toilet.webp">
+                <img src="./assets/img/rooms/anna-kashfi/10-bath-toilet.webp" srcset="./assets/img/rooms/anna-kashfi/10-bath-toilet-sm.webp 480w, ./assets/img/rooms/anna-kashfi/10-bath-toilet.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1320px) 17vw, 222px"
+                     alt="The attached bathroom, with marble-patterned walls, a western toilet and a window with an exhaust fan"
+                     width="720" height="1280" loading="lazy" decoding="async">
+              </button>
+              <button class="shot shot--tall" type="button" style="--r:0.5625;--m:10"
+                      data-cap="Anna Kashfi &mdash; Shower area" data-full="./assets/img/rooms/anna-kashfi/11-bath-shower.webp">
+                <img src="./assets/img/rooms/anna-kashfi/11-bath-shower.webp" srcset="./assets/img/rooms/anna-kashfi/11-bath-shower-sm.webp 480w, ./assets/img/rooms/anna-kashfi/11-bath-shower.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1320px) 17vw, 222px"
+                     alt="The shower area, with marble-patterned walls and a towel rail"
+                     width="720" height="1280" loading="lazy" decoding="async">
+              </button>
+            </div>
+          </div>
+          <a class="btn album__book" href="./contact.html?room=Anna%20Kashfi#get-in-touch">Book this room</a>
+        </div>
+      </details>
 
-        <button class="gtile" data-cat="exterior views" data-cap="Asraya at dusk"
-                data-full="./assets/img/gallery/exterior-dusk.jpg" type="button">
-          <img src="./assets/img/gallery/exterior-dusk-sm.jpg"
-               alt="Asraya's saffron-painted cottage lit from within at dusk, above the scattered lights of Darjeeling town"
-               width="800" height="600" loading="lazy" decoding="async">
-          <span class="gtile__veil" aria-hidden="true"></span>
-          <span class="gtile__cap">Asraya at dusk</span>
-        </button>
-
-        <button class="gtile" data-cat="rooms" data-cap="Sylvia Coleridge"
-                data-full="./assets/img/rooms/sylvia-coleridge.jpg" type="button">
-          <img src="./assets/img/rooms/sylvia-coleridge-sm.jpg"
-               alt="The Sylvia Coleridge room: pine-panelled walls, a skylight in the pitched roof, and red chairs on the balcony"
-               width="700" height="525" loading="lazy" decoding="async">
-          <span class="gtile__veil" aria-hidden="true"></span>
-          <span class="gtile__cap">Sylvia Coleridge</span>
-        </button>
-
-        <button class="gtile g--2x1" data-cat="balconies views" data-cap="Golden hour"
-                data-full="./assets/img/hero/balcony-golden-hour.jpg" type="button">
-          <img src="./assets/img/hero/balcony-golden-hour-sm.jpg"
-               alt="Two chairs and a folding table on an Asraya balcony at golden hour, above Darjeeling town"
-               width="640" height="480" loading="lazy" decoding="async">
-          <span class="gtile__veil" aria-hidden="true"></span>
-          <span class="gtile__cap">Golden hour</span>
-        </button>
-
-        <button class="gtile" data-cat="baths" data-cap="Attached bathroom"
-                data-full="./assets/img/gallery/bath-vanity.jpg" type="button">
-          <img src="./assets/img/gallery/bath-vanity-sm.jpg"
-               alt="An attached bathroom finished in figured marble, with a vessel basin and framed mirror"
-               width="800" height="600" loading="lazy" decoding="async">
-          <span class="gtile__veil" aria-hidden="true"></span>
-          <span class="gtile__cap">Attached bathroom</span>
-        </button>
-
-        <button class="gtile" data-cat="rooms" data-cap="Vivien Leigh"
-                data-full="./assets/img/rooms/vivien-leigh.jpg" type="button">
-          <img src="./assets/img/rooms/vivien-leigh-sm.jpg"
-               alt="The Vivien Leigh room: a corner room with twin sconces and the widest balcony doors in the house"
-               width="640" height="480" loading="lazy" decoding="async">
-          <span class="gtile__veil" aria-hidden="true"></span>
-          <span class="gtile__cap">Vivien Leigh</span>
-        </button>
-
-        <button class="gtile" data-cat="balconies views" data-cap="Town lights"
-                data-full="./assets/img/gallery/balcony-night.jpg" type="button">
-          <img src="./assets/img/gallery/balcony-night-sm.jpg"
-               alt="Balcony chairs and a table at night, with the lights of Darjeeling scattered in the darkness below"
-               width="640" height="480" loading="lazy" decoding="async">
-          <span class="gtile__veil" aria-hidden="true"></span>
-          <span class="gtile__cap">Town lights</span>
-        </button>
-
-        <button class="gtile" data-cat="rooms" data-cap="Anna Kashfi"
-                data-full="./assets/img/rooms/anna-kashfi.jpg" type="button">
-          <img src="./assets/img/rooms/anna-kashfi-sm.jpg"
-               alt="The Anna Kashfi room: late afternoon light pouring through sliding doors onto the bed"
-               width="700" height="525" loading="lazy" decoding="async">
-          <span class="gtile__veil" aria-hidden="true"></span>
-          <span class="gtile__cap">Anna Kashfi</span>
-        </button>
-
-        <button class="gtile g--2x1" data-cat="exterior" data-cap="The terrace"
-                data-full="./assets/img/gallery/garden-blooms.jpg" type="button">
-          <img src="./assets/img/gallery/garden-blooms-sm.jpg"
-               alt="Potted portulaca in flower on the terrace, against Asraya's saffron facade and green window frames"
-               width="800" height="600" loading="lazy" decoding="async">
-          <span class="gtile__veil" aria-hidden="true"></span>
-          <span class="gtile__cap">The terrace</span>
-        </button>
-
-        <button class="gtile g--2x1" data-cat="rooms" data-cap="Guest room"
-                data-full="./assets/img/gallery/guest-room.jpg" type="button">
-          <img src="./assets/img/gallery/guest-room-sm.jpg"
-               alt="A guest room with a dark wooden headboard, white bedding and sliding doors onto the balcony"
-               width="800" height="600" loading="lazy" decoding="async">
-          <span class="gtile__veil" aria-hidden="true"></span>
-          <span class="gtile__cap">Guest room</span>
-        </button>
-
-        <button class="gtile g--2x1" data-cat="baths" data-cap="Marble and hot water"
-                data-full="./assets/img/gallery/bath-shower.jpg" type="button">
-          <img src="./assets/img/gallery/bath-shower-sm.jpg"
-               alt="Attached bathroom with marble walls, an open shower area and a window to the hillside"
-               width="800" height="600" loading="lazy" decoding="async">
-          <span class="gtile__veil" aria-hidden="true"></span>
-          <span class="gtile__cap">Marble and hot water</span>
-        </button>
-
-      </div>
     </div>
   </section>
-
-
 
 
   <!-- ===== BOOKING BAND ================================================= -->
@@ -245,7 +453,7 @@
 <div class="lb" id="lightbox" data-open="false" aria-hidden="true"
      role="dialog" aria-modal="true" aria-label="Photograph viewer">
   <div class="lb__bar">
-    <span class="lb__count" id="lightbox-count">01 / 12</span>
+    <span class="lb__count" id="lightbox-count">01 / 10</span>
     <button class="lb__close" type="button" aria-label="Close viewer">
       <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"
            fill="none" stroke="currentColor" stroke-width="1.2">
@@ -311,17 +519,11 @@
       <span class="footer__craft">Crafted by
         <a href="https://cedarnestweb.vercel.app/" target="_blank" rel="noopener">Cedar Nest Web</a>
       </span>
-      <nav class="footer__legal" aria-label="Legal">
-        <a href="https://asrayahomestay.com/privacy/">Privacy</a>
-        <a href="https://asrayahomestay.com/terms-and-conditions/">Terms &amp; Conditions</a>
-        <a href="https://asrayahomestay.com/accessibility-notice/">Accessibility Notice</a>
-      </nav>
     </div>
   </div>
 </footer>
 
-<!-- raised so it clears the filter pill -->
-<a class="wa wa--raised" id="wa" data-visible="false"
+<a class="wa" id="wa" data-visible="false"
    href="./contact.html#get-in-touch">
   <span class="wa__ring" aria-hidden="true"></span>
   <span class="wa__icon" aria-hidden="true">

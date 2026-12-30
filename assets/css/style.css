@@ -683,8 +683,6 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: .06em;
 }
 
-.footer__legal { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-.footer__legal a:hover { color: var(--gold-light); }
 
 @media (max-width: 860px) {
   .footer__top { grid-template-columns: 1fr; gap: 2.75rem; }
@@ -693,8 +691,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 09  FLOATING WHATSAPP ====================================================
    Black + gold rather than WhatsApp green, so it reads as part of the design
-   instead of a bolted-on widget. On the gallery page it shifts up to clear
-   the filter pill (see .wa--raised).
+   instead of a bolted-on widget.
    ------------------------------------------------------------------------ */
 
 .wa {
@@ -768,7 +765,6 @@ a { color: inherit; text-decoration: none; }
   100% { opacity: 0;   transform: scale(1.28); }
 }
 
-.wa--raised { bottom: calc(clamp(1rem, 3vw, 2rem) + 76px); }
 
 
 /* 10  UTILITIES & MOTION =================================================== */
@@ -1344,7 +1340,17 @@ a { color: inherit; text-decoration: none; }
 .room__rule  { margin-top: 1.5rem; max-width: 260px; }
 .room__prose { margin-top: 1.75rem; }
 .room__chips { margin-top: 1.75rem; }
-.room__btn   { margin-top: 2.25rem; }
+
+/* book + view photos, side by side; full-width and stacked on phones */
+.room__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85rem;
+  margin-top: 2.25rem;
+}
+@media (max-width: 520px) {
+  .room__actions .btn { flex: 1 1 100%; }
+}
 
 @media (max-width: 860px) {
   .room__media { aspect-ratio: 4 / 3.6; max-width: 520px; }
@@ -1384,164 +1390,104 @@ a { color: inherit; text-decoration: none; }
 .ghead__title { margin-top: 1.75rem; }
 .ghead__lead  { margin-top: 1.75rem; }
 
-.gsection {
-  padding-bottom: clamp(7rem, 12vw, 10rem);   /* clearance for the filter pill */
-}
 
-
-/* ---- 13.1  Mosaic ---------------------------------------------------------
-   Columns of real aspect ratios rather than a uniform square grid, so a
-   portrait room shot is not cropped to match a landscape view.
+/* ---- 13.1  Room albums ----------------------------------------------------
+   Native <details>, so they open without JavaScript.
    ------------------------------------------------------------------------ */
 
-/* A bento grid, not columns. The twelve tiles carry spans that total exactly
-   20 cells — 4 columns x 5 rows — so the block resolves to a clean rectangle
-   with flush edges on all four sides. CSS columns were leaving a ragged
-   bottom, which is what made the earlier version look broken.
+.albums { padding-bottom: clamp(4rem, 8vw, 7rem); }
 
-   The same spans also tile perfectly at 2 columns (20 cells = 2 x 10 rows).
-   Row height tracks column width via 22vw, so 1x1 tiles stay square. */
-.gmosaic {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: clamp(110px, 22vw, 290px);
-  gap: clamp(.5rem, 1vw, .875rem);
+.album { border-top: 1px solid var(--line); interpolate-size: allow-keywords; }
+.album:last-of-type { border-bottom: 1px solid var(--line); }
+
+.album::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height .55s var(--ease), content-visibility .55s allow-discrete;
 }
+.album[open]::details-content { height: auto; }
 
-.gtile {
+.album__head {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  padding-block: clamp(1.75rem, 3.5vw, 3rem);
+  cursor: pointer;
+  list-style: none;
+}
+.album__head::-webkit-details-marker { display: none; }
+
+/* the house arch, at thumbnail size */
+.album__thumb {
+  flex: none;
+  width: clamp(170px, 17vw, 220px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--arch);
+}
+.album__text  { flex: 1; min-width: 0; }
+.album__name  { transition: color .3s var(--ease); }
+.album__head:hover .album__name { color: var(--gold-deep); }
+.album__count { display: block; margin-top: .35rem; font-size: var(--fs-small); }
+
+/* plus that becomes a minus */
+.album__icon {
   position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+}
+.album__icon::before,
+.album__icon::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 14px; height: 1px;
+  margin: -.5px 0 0 -7px;
+  background: var(--ink);
+  transition: transform .4s var(--ease);
+}
+.album__icon::after { transform: rotate(90deg); }
+.album[open] .album__icon::after { transform: rotate(0); }
+
+.album__body { padding: 0 0 clamp(2.5rem, 5vw, 4rem); }
+.album__book { margin-top: 1.75rem; }
+
+
+/* ---- 13.2  Collage --------------------------------------------------------
+   Photos in a row share its width in proportion to their aspect ratio, so
+   they come out equal in height with nothing cropped or stretched.
+   ------------------------------------------------------------------------ */
+
+.collage { --gap: clamp(.4rem, .8vw, .75rem); display: grid; gap: var(--gap); }
+.collage__row { display: flex; gap: var(--gap); }
+
+.shot {
+  flex: calc(var(--r) * 10) 1 0;
+  min-width: 0;
   padding: 0;
-  margin: 0;
   overflow: hidden;
   background: var(--bone);
   cursor: zoom-in;
-  border-radius: 0;
 }
-
-/* tile sizes — the one portrait photograph gets the tall cell */
-.g--2x2 { grid-column: span 2; grid-row: span 2; }
-.g--1x2 { grid-row: span 2; }
-.g--2x1 { grid-column: span 2; }
-
-/* Filtering breaks any bento arrangement, so a filtered view drops every
-   span and falls back to a tidy uniform grid rather than a gappy one. */
-.gmosaic[data-filtered='true'] .gtile {
-  grid-column: span 1;
-  grid-row: span 1;
-}
-
-.gtile img {
+.shot img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: scale 1.1s var(--ease), filter .6s var(--ease);
+  height: auto;
+  transition: filter .4s var(--ease);
 }
-.gtile:hover img,
-.gtile:focus-visible img { scale: 1.06; filter: saturate(.92); }
+.shot:hover img { filter: brightness(1.07); }
 
-/* the arch draws down over the tile — the signature at its smallest scale */
-.gtile__veil {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(10,10,10,.68), rgba(10,10,10,0) 58%);
-  opacity: 0;
-  transition: opacity .5s var(--ease);
-}
-.gtile:hover .gtile__veil,
-.gtile:focus-visible .gtile__veil { opacity: 1; }
-
-.gtile__cap {
-  position: absolute;
-  left: 1rem; right: 1rem; bottom: .9rem;
-  text-align: left;
-  font-size: var(--fs-chip);
-  font-weight: 500;
-  letter-spacing: var(--track-chip);
-  text-transform: uppercase;
-  color: var(--white);
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity .5s var(--ease), transform .5s var(--ease);
-}
-.gtile:hover .gtile__cap,
-.gtile:focus-visible .gtile__cap { opacity: 1; transform: none; }
-
-/* 2 columns: the same spans still total 20 cells, so it stays a rectangle. */
-@media (max-width: 900px) {
-  .gmosaic {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: clamp(130px, 44vw, 300px);
-  }
-}
-
-/* 1 column: spans are meaningless, so every photo gets an equal 4:3 cell. */
-@media (max-width: 520px) {
-  .gmosaic {
-    grid-template-columns: 1fr;
-    grid-auto-rows: auto;
-  }
-  .gtile { aspect-ratio: 4 / 3; }
-  .g--2x2, .g--1x2, .g--2x1 { grid-column: span 1; grid-row: span 1; }
-}
-
-
-/* ---- 13.2  Floating filter pill ------------------------------------------- */
-
-.filters {
-  position: fixed;
-  left: 50%;
-  bottom: clamp(1rem, 3vw, 2rem);
-  transform: translateX(-50%);
-  z-index: 75;
-  display: flex;
-  align-items: center;
-  gap: .15rem;
-  padding: .35rem;
-  max-width: calc(100vw - 2rem);
-  overflow-x: auto;
-  scrollbar-width: none;
-  background: rgba(10, 10, 10, .88);
-  -webkit-backdrop-filter: blur(14px);
-          backdrop-filter: blur(14px);
-  border: 1px solid var(--line-dark);
-  border-radius: 999px;
-}
-.filters::-webkit-scrollbar { display: none; }
-
-.filter {
-  position: relative;
-  z-index: 1;
-  flex: none;
-  padding: .7rem 1.15rem;
-  border-radius: 999px;
-  font-size: var(--fs-chip);
-  font-weight: 500;
-  letter-spacing: var(--track-chip);
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, .66);
-  transition: color .35s var(--ease);
-}
-.filter:hover { color: var(--white); }
-.filter[aria-pressed='true'] { color: var(--ink); }
-
-/* the gold pill that slides behind the active filter */
-.filter-ind {
-  position: absolute;
-  z-index: 0;
-  top: .35rem;
-  left: 0;
-  height: calc(100% - .7rem);
-  border-radius: 999px;
-  background: var(--gold-light);
-  transition: transform .45s var(--ease), width .45s var(--ease);
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .filter-ind { transition: none; }
+@media (max-width: 760px) {
+  .collage { display: flex; flex-wrap: wrap; }
+  .collage__row { display: contents; }
+  .shot { order: var(--m); flex-basis: 100%; }
+  .shot--tall { flex-basis: 0; }
+  .album__thumb { width: 116px; }
+  .album__name { font-size: 1.375rem; letter-spacing: .1em; }
+  .album__book { width: 100%; }
 }
 
 
@@ -1809,16 +1755,6 @@ select.field__input {
 /* Lightbox arrows sit either side of the stage; order is set by the grid,
    these keep them from shrinking on narrow screens. */
 .lb__prev, .lb__next { flex: none; justify-self: center; }
-
-/* Retracted once the mosaic scrolls out of view (set by main.js). */
-.filters {
-  transition: opacity .4s var(--ease), transform .4s var(--ease), visibility .4s;
-}
-.filters[data-away='true'] {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(-50%) translateY(16px);
-}
 
 /* Build credit, sitting between the copyright and the legal links. */
 .footer__craft a {

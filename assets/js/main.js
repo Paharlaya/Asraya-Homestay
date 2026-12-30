@@ -172,70 +172,21 @@
   }
 
 
-  /* ---- 08  Gallery: filter + lightbox ------------------------------------
-     Filtering uses the [hidden] attribute so the grid degrades to "all
-     photos visible" with JS off.
+  /* ---- 08  Gallery: albums + lightbox ------------------------------------
+     The albums are native <details>. A link such as gallery.html#vivien-leigh
+     opens that room; the lightbox pages through one room at a time.
      --------------------------------------------------------------------- */
 
-  var filterBar = document.getElementById('filters');
-  var tiles = Array.prototype.slice.call(document.querySelectorAll('.gtile'));
-
-  if (filterBar && tiles.length) {
-    filterBar.addEventListener('click', function (e) {
-      var btn = e.target.closest('.filter');
-      if (!btn) return;
-
-      var cat = btn.getAttribute('data-filter');
-
-      filterBar.querySelectorAll('.filter').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      moveIndicator(btn);
-
-      tiles.forEach(function (tile) {
-        var cats = (tile.getAttribute('data-cat') || '').split(' ');
-        var show = cat === 'all' || cats.indexOf(cat) > -1;
-        tile.hidden = !show;
-      });
-
-      // The bento spans only tile into a flush rectangle with all twelve
-      // present, so a filtered view falls back to a uniform grid.
-      var grid = document.getElementById('mosaic');
-      if (grid) grid.setAttribute('data-filtered', String(cat !== 'all'));
-
-      var count = tiles.filter(function (t) { return !t.hidden; }).length;
-      var live = document.getElementById('filter-status');
-      if (live) {
-        live.textContent = count + (count === 1 ? ' photograph' : ' photographs') + ' shown';
-      }
-    });
-
-    // the gold pill slides to sit behind the active filter
-    var indicator = filterBar.querySelector('.filter-ind');
-
-    function moveIndicator(btn) {
-      if (!indicator || !btn) return;
-      indicator.style.width = btn.offsetWidth + 'px';
-      indicator.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
-    }
-
-    var active = filterBar.querySelector('.filter[aria-pressed="true"]');
-    moveIndicator(active);
-    window.addEventListener('resize', function () {
-      moveIndicator(filterBar.querySelector('.filter[aria-pressed="true"]'));
-    }, { passive: true });
-
-    // Retract the pill once the photographs are off screen, so it stops
-    // floating over the booking band and footer.
-    var mosaic = document.getElementById('mosaic');
-    if (mosaic && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        filterBar.setAttribute('data-away', String(!entries[0].isIntersecting));
-      }, { rootMargin: '-10% 0px -10% 0px' }).observe(mosaic);
-    }
+  function openLinkedAlbum() {
+    var id = window.location.hash.slice(1);
+    var album = id && document.getElementById(id);
+    if (!album || !album.classList.contains('album')) return;
+    album.open = true;
+    album.scrollIntoView();
   }
 
-  /* ---- lightbox ---- */
+  openLinkedAlbum();
+  window.addEventListener('hashchange', openLinkedAlbum);
 
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightbox-img');
@@ -244,12 +195,10 @@
   var lastFocused = null;
   var lbIndex = 0;
 
-  function visibleTiles() {
-    return tiles.filter(function (t) { return !t.hidden; });
-  }
+  var lbList = [];      // the photographs of the room being viewed
 
   function showLightbox(i) {
-    var list = visibleTiles();
+    var list = lbList;
     if (!list.length) return;
     lbIndex = (i + list.length) % list.length;
 
@@ -264,8 +213,9 @@
                           String(list.length).padStart(2, '0');
   }
 
-  function openLightbox(i) {
+  function openLightbox(i, list) {
     if (!lb) return;
+    lbList = list;
     lastFocused = document.activeElement;
     showLightbox(i);
     lb.setAttribute('data-open', 'true');
@@ -285,11 +235,11 @@
     if (lastFocused) lastFocused.focus();
   }
 
-  if (lb && tiles.length) {
-    tiles.forEach(function (tile) {
-      tile.addEventListener('click', function (e) {
-        e.preventDefault();
-        openLightbox(visibleTiles().indexOf(tile));
+  if (lb) {
+    document.querySelectorAll('.album').forEach(function (album) {
+      var shots = Array.prototype.slice.call(album.querySelectorAll('.shot'));
+      shots.forEach(function (shot, i) {
+        shot.addEventListener('click', function () { openLightbox(i, shots); });
       });
     });
 
@@ -382,7 +332,7 @@
     // check-out cannot precede check-in
     var ci = form.querySelector('[name="checkin"]');
     var co = form.querySelector('[name="checkout"]');
-    if (ci && co && ci.value && co.value && co.value < ci.value) {
+    if (ci && co && ci.value && co.value && co.value <= ci.value) {
       fieldError(co, 'Check-out must be after check-in.');
       ok = false;
       if (!firstBad) firstBad = co;
@@ -418,7 +368,10 @@
       if (d.message)  lines.push('', d.message);
 
       var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
-      var win = window.open(url, '_blank', 'noopener');
+      // passing 'noopener' makes open() return null even on success, which would
+      // always look like a blocked popup, so the opener is cleared by hand instead
+      var win = window.open(url, '_blank');
+      if (win) win.opener = null;
 
       var fallback = document.getElementById('wa-fallback');
       if (fallback) {
