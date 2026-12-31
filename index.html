@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Asraya Homestay — Darjeeling">
 <meta property="og:description" content="A four-room homestay above the Happy Valley Tea Estate in Darjeeling, with panoramic valley views and attached balconies.">
-<meta property="og:image" content="https://asrayahomestay.com/assets/img/gallery/exterior-dusk.jpg">
+<meta property="og:image" content="https://asrayahomestay.com/assets/img/share/index.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0A0A">
 
@@ -19,7 +19,8 @@
 
 <link rel="preload" href="./assets/fonts/bodoni-moda-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/jost-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./assets/img/hero/balcony-golden-hour.jpg" as="image">
+<link rel="preload" as="image" href="./assets/img/hero/balcony-golden-hour.jpg"
+      imagesrcset="./assets/img/hero/balcony-golden-hour-sm.jpg 640w, ./assets/img/hero/balcony-golden-hour.jpg 1280w" imagesizes="(max-width: 720px) 120vw, 740px">
 <link rel="stylesheet" href="./assets/css/style.css">
 
 <!-- Sets .js before first paint so animated elements can start hidden.
@@ -106,7 +107,7 @@
           <img src="./assets/img/hero/balcony-golden-hour.jpg"
                srcset="./assets/img/hero/balcony-golden-hour-sm.jpg 640w,
                        ./assets/img/hero/balcony-golden-hour.jpg 1280w"
-               sizes="(max-width: 720px) 92vw, 400px"
+               sizes="(max-width: 720px) 120vw, 740px"
                alt="Two chairs and a folding table on an Asraya balcony at golden hour, looking out over Darjeeling town spread across the hillside"
                width="1280" height="960" fetchpriority="high" decoding="async"
                data-parallax>
@@ -123,12 +124,12 @@
 
       <figure class="mount split__media" data-reveal>
         <div class="mount__frame">
-          <img src="./assets/img/gallery/guest-room.jpg"
-               srcset="./assets/img/gallery/guest-room-sm.jpg 800w,
-                       ./assets/img/gallery/guest-room.jpg 1600w"
-               sizes="(max-width: 860px) 92vw, 46vw"
-               alt="A guest room at Asraya with a dark wooden headboard, white bedding and sliding doors opening onto the balcony"
-               width="1600" height="1200" loading="lazy" decoding="async" data-parallax>
+          <img src="./assets/img/rooms/erick-avari/02-bed-and-tv.webp"
+               srcset="./assets/img/rooms/erick-avari/02-bed-and-tv-sm.webp 720w, ./assets/img/rooms/erick-avari/02-bed-and-tv-md.webp 1280w, ./assets/img/rooms/erick-avari/02-bed-and-tv.webp 1920w"
+               sizes="(max-width: 860px) 131vw, (max-width: 1320px) 65vw, 850px"
+               alt="The Erick Avari room from the bedside, with a wall-mounted TV, open shelving and glass doors to the balcony"
+               style="object-position:60% 50%"
+               width="1920" height="1080" loading="lazy" decoding="async" data-parallax>
         </div>
       </figure>
 
@@ -305,12 +306,12 @@
 
       <figure class="mount mount--flip split__media" data-reveal>
         <div class="mount__frame">
-          <img src="./assets/img/gallery/valley-tea-view.jpg"
-               srcset="./assets/img/gallery/valley-tea-view-sm.jpg 800w,
-                       ./assets/img/gallery/valley-tea-view.jpg 1600w"
-               sizes="(max-width: 860px) 92vw, 46vw"
-               alt="The view from an Asraya balcony across the valley to the tea gardens and forested ridges beyond"
-               width="1600" height="1200" loading="lazy" decoding="async" data-parallax>
+          <img src="./assets/img/rooms/erick-avari/04-balcony-sunset.webp"
+               srcset="./assets/img/rooms/erick-avari/04-balcony-sunset-sm.webp 720w, ./assets/img/rooms/erick-avari/04-balcony-sunset.webp 1280w"
+               sizes="(max-width: 860px) 131vw, (max-width: 1320px) 65vw, 850px"
+               alt="The private balcony with two white chairs and a folding table, facing the sunset over the hills"
+               style="object-position:30% 50%"
+               width="1280" height="720" loading="lazy" decoding="async" data-parallax>
         </div>
       </figure>
 
@@ -343,52 +344,64 @@
 
       <div class="mosaic" data-reveal>
         <a class="mtile mtile--wide mtile--tall" href="./gallery.html">
-          <img src="./assets/img/gallery/valley-tea-view.jpg"
-               srcset="./assets/img/gallery/valley-tea-view-sm.jpg 800w,
-                       ./assets/img/gallery/valley-tea-view.jpg 1600w"
-               sizes="(max-width: 760px) 100vw, 50vw"
-               alt="Valley and tea gardens seen from the balcony" width="1600" height="1200" loading="lazy" decoding="async">
+          <img src="./assets/img/rooms/vivien-leigh/03-balcony-sunset.webp"
+               srcset="./assets/img/rooms/vivien-leigh/03-balcony-sunset-sm.webp 720w, ./assets/img/rooms/vivien-leigh/03-balcony-sunset.webp 1280w"
+               sizes="(max-width: 760px) 100vw, (max-width: 1320px) 50vw, 640px"
+               alt="The private balcony with two red chairs, a folding table and patterned floor tiles, facing a golden sunset over the hills"
+               style="object-position:50% 50%"
+               width="1280" height="720" loading="lazy" decoding="async">
           <span class="mtile__veil" aria-hidden="true"></span>
-          <span class="mtile__cap">Tea garden view</span>
+          <span class="mtile__cap">Balcony at sunset</span>
         </a>
         <a class="mtile" href="./gallery.html">
-          <img src="./assets/img/gallery/bath-vanity-sm.jpg" alt="Marble bathroom with vessel basin"
-               width="800" height="600" loading="lazy" decoding="async">
+          <img src="./assets/img/rooms/erick-avari/07-bath-vanity.webp"
+               srcset="./assets/img/rooms/erick-avari/07-bath-vanity-sm.webp 720w, ./assets/img/rooms/erick-avari/07-bath-vanity.webp 1280w"
+               sizes="(max-width: 760px) 50vw, 300px"
+               alt="The attached bathroom, with a stone counter, a vessel basin and a wood-framed mirror"
+               style="object-position:50% 50%"
+               width="1280" height="720" loading="lazy" decoding="async">
           <span class="mtile__veil" aria-hidden="true"></span>
           <span class="mtile__cap">Attached bathroom</span>
         </a>
         <a class="mtile" href="./gallery.html">
-          <img src="./assets/img/gallery/balcony-night-sm.jpg" alt="Balcony at night above the town lights"
-               width="640" height="480" loading="lazy" decoding="async">
+          <img src="./assets/img/rooms/anna-kashfi/04-balcony-evening.webp"
+               srcset="./assets/img/rooms/anna-kashfi/04-balcony-evening-sm.webp 720w, ./assets/img/rooms/anna-kashfi/04-balcony-evening.webp 1280w"
+               sizes="(max-width: 760px) 50vw, 300px"
+               alt="The tiled balcony with two chairs and a round table, above the lights of Darjeeling after sunset"
+               style="object-position:50% 50%"
+               width="1280" height="720" loading="lazy" decoding="async">
           <span class="mtile__veil" aria-hidden="true"></span>
           <span class="mtile__cap">Evening view</span>
         </a>
         <a class="mtile mtile--wide" href="./gallery.html">
-          <img src="./assets/img/hero/balcony-golden-hour.jpg"
-               srcset="./assets/img/hero/balcony-golden-hour-sm.jpg 640w,
-                       ./assets/img/hero/balcony-golden-hour.jpg 1280w"
-               sizes="(max-width: 760px) 100vw, 50vw"
-               alt="Two chairs and a table on an Asraya balcony at golden hour, above Darjeeling town" width="1280" height="960" loading="lazy" decoding="async">
+          <img src="./assets/img/rooms/vivien-leigh/05-balcony-town.webp"
+               srcset="./assets/img/rooms/vivien-leigh/05-balcony-town-sm.webp 720w, ./assets/img/rooms/vivien-leigh/05-balcony-town.webp 1280w"
+               sizes="(max-width: 760px) 100vw, (max-width: 1320px) 50vw, 640px"
+               alt="The balcony looking out over Darjeeling town, tall trees and the hills at sunset"
+               style="object-position:50% 8%"
+               width="1280" height="720" loading="lazy" decoding="async">
           <span class="mtile__veil" aria-hidden="true"></span>
-          <span class="mtile__cap">Golden hour</span>
+          <span class="mtile__cap">Darjeeling below</span>
         </a>
         <a class="mtile mtile--wide mtile--tall" href="./gallery.html">
-          <img src="./assets/img/gallery/garden-blooms.jpg"
-               srcset="./assets/img/gallery/garden-blooms-sm.jpg 800w,
-                       ./assets/img/gallery/garden-blooms.jpg 1600w"
-               sizes="(max-width: 760px) 100vw, 50vw"
-               alt="Potted portulaca in flower on the terrace, against Asraya's saffron facade and green window frames" width="1600" height="1200" loading="lazy" decoding="async">
+          <img src="./assets/img/rooms/sylvia-coleridge/02-bed-and-balcony.webp"
+               srcset="./assets/img/rooms/sylvia-coleridge/02-bed-and-balcony-sm.webp 720w, ./assets/img/rooms/sylvia-coleridge/02-bed-and-balcony-md.webp 1280w, ./assets/img/rooms/sylvia-coleridge/02-bed-and-balcony.webp 1920w"
+               sizes="(max-width: 760px) 100vw, (max-width: 1320px) 50vw, 640px"
+               alt="The Sylvia Coleridge room from the bedside, looking across the bed to the balcony and open shelving"
+               style="object-position:50% 50%"
+               width="1920" height="1080" loading="lazy" decoding="async">
           <span class="mtile__veil" aria-hidden="true"></span>
-          <span class="mtile__cap">The terrace</span>
+          <span class="mtile__cap">Sylvia Coleridge</span>
         </a>
         <a class="mtile mtile--wide mtile--tall" href="./gallery.html">
-          <img src="./assets/img/gallery/guest-room.jpg"
-               srcset="./assets/img/gallery/guest-room-sm.jpg 800w,
-                       ./assets/img/gallery/guest-room.jpg 1600w"
-               sizes="(max-width: 760px) 100vw, 50vw"
-               alt="A guest room with balcony doors" width="1600" height="1200" loading="lazy" decoding="async">
+          <img src="./assets/img/rooms/anna-kashfi/02-bed-and-balcony.webp"
+               srcset="./assets/img/rooms/anna-kashfi/02-bed-and-balcony-sm.webp 720w, ./assets/img/rooms/anna-kashfi/02-bed-and-balcony-md.webp 1280w, ./assets/img/rooms/anna-kashfi/02-bed-and-balcony.webp 1920w"
+               sizes="(max-width: 760px) 100vw, (max-width: 1320px) 50vw, 640px"
+               alt="The Anna Kashfi room from the pillows, looking to the balcony doors and a blue panelled wall"
+               style="object-position:50% 50%"
+               width="1920" height="1080" loading="lazy" decoding="async">
           <span class="mtile__veil" aria-hidden="true"></span>
-          <span class="mtile__cap">Guest room</span>
+          <span class="mtile__cap">Anna Kashfi</span>
         </a>
       </div>
     </div>
@@ -519,7 +532,7 @@
   "name": "Asraya Homestay",
   "description": "A four-room homestay above the Happy Valley Tea Estate in Darjeeling, with panoramic valley views, attached balconies and vegetarian home-cooked meals.",
   "url": "https://asrayahomestay.com/",
-  "image": "https://asrayahomestay.com/assets/img/gallery/exterior-dusk.jpg",
+  "image": "https://asrayahomestay.com/assets/img/share/index.jpg",
   "email": "asraya.homestay@gmail.com",
   "telephone": "+919002153003",
   "numberOfRooms": 4,
